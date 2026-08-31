@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>استبيان منصة مس دعاء عون</title>
+
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Tahoma,Arial,sans-serif;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            #1e88e5,
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            #00acc1,
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #061b3a,
+            #0b4f9c
+        );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+
+    width:100%;
+    max-width:850px;
+
+    background:#fff;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.35);
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    background:
+        linear-gradient(
+            135deg,
+            #0752a5,
+            #0796d1
+        );
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px 20px;
+
+}
+
+
+.logo{
+
+    width:85px;
+    height:85px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#0752a5;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    margin:auto;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.25);
+
+}
+
+
+.header h1{
+
+    margin-top:15px;
+
+    font-size:27px;
+
+}
+
+
+.header p{
+
+    margin-top:7px;
+
+    opacity:.9;
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+.login{
+
+    padding:40px;
+
+}
+
+
+.login h2{
+
+    text-align:center;
+
+    color:#0752a5;
+
+    margin-bottom:25px;
+
+}
+
+
+.input{
+
+    margin-bottom:18px;
+
+}
+
+
+.input label{
+
+    display:block;
+
+    margin-bottom:7px;
+
+    font-weight:bold;
+
+}
+
+
+.input input{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:2px solid #e1e8f0;
+
+    outline:none;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+
+.input input:focus{
+
+    border-color:#087cc1;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(8,124,193,.1);
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087cc1,
+            #0752a5
+        );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(7,82,165,.3);
+
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.error{
+
+    display:none;
+
+    text-align:center;
+
+    color:#e53935;
+
+    margin-top:15px;
+
+}
+
+
+/* =========================
+   STUDENT INFO
+========================= */
+
+.student-info{
+
+    background:#eef8ff;
+
+    border:1px solid #d7ebfa;
+
+    border-radius:16px;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    color:#16446d;
+
+}
+
+
+.student-info strong{
+
+    color:#0752a5;
+
+}
+
+
+/* =========================
+   SURVEY
+========================= */
+
+.survey{
+
+    display:none;
+
+    padding:30px;
+
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:8px;
+
+    color:#667085;
+
+}
+
+
+.progress{
+
+    width:100%;
+
+    height:9px;
+
+    background:#e9eef5;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:25px;
+
+}
+
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #087cc1,
+            #00bcd4
+        );
+
+    transition:.4s;
+
+}
+
+
+/* =========================
+   QUESTION
+========================= */
+
+.question{
+
+    background:#f8fbff;
+
+    border:1px solid #e3edf7;
+
+    padding:22px;
+
+    border-radius:20px;
+
+    margin-bottom:18px;
+
+    transition:.3s;
+
+}
+
+
+.question:hover{
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,.06);
+
+}
+
+
+.question h3{
+
+    color:#162d4f;
+
+    font-size:17px;
+
+    margin-bottom:15px;
+
+}
+
+
+/* =========================
+   OPTIONS
+========================= */
+
+.option{
+
+    display:block;
+
+    background:white;
+
+    border:1px solid #e1e8f0;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    margin-top:9px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+.option:hover{
+
+    border-color:#087cc1;
+
+    background:#f1f9ff;
+
+}
+
+
+.option input{
+
+    margin-left:8px;
+
+    accent-color:#087cc1;
+
+}
+
+
+/* =========================
+   TEXTAREA
+========================= */
+
+textarea{
+
+    width:100%;
+
+    min-height:120px;
+
+    resize:vertical;
+
+    border:1px solid #dce5ef;
+
+    border-radius:13px;
+
+    padding:13px;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+
+textarea:focus{
+
+    border-color:#087cc1;
+
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#msg{
+
+    text-align:center;
+
+    margin-top:15px;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================
+   SUCCESS
+========================= */
+
+.success{
+
+    display:none;
+
+    text-align:center;
+
+    padding:60px 25px;
+
+}
+
+
+.success-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#e7f8ef;
+
+    color:#16a05d;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:45px;
+
+}
+
+
+.success h2{
+
+    margin-top:20px;
+
+    color:#123b69;
+
+}
+
+
+.success p{
+
+    margin-top:10px;
+
+    color:#667085;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+    body{
+
+        padding:10px;
+
+    }
+
+
+    .header h1{
+
+        font-size:22px;
+
+    }
+
+
+    .login,
+    .survey{
+
+        padding:20px 15px;
+
+    }
+
+
+    .question{
+
+        padding:17px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <div class="header">
+
+        <div class="logo">
+            د
+        </div>
+
+        <h1>
+            منصة مس دعاء عون
+        </h1>
+
+        <p>
+            استبيان تطوير وتحسين تجربة الطلاب
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         LOGIN
+    ========================= -->
+
+    <div
+        class="login"
+        id="loginPage"
+    >
+
+        <h2>
+            🔐 تسجيل دخول الطالب
+        </h2>
+
+
+        <div class="input">
+
+            <label>
+                كود الطالب
+            </label>
+
+            <input
+                type="text"
+                id="studentCode"
+                placeholder="اكتب كود الطالب"
+                maxlength="5"
+            >
+
+        </div>
+
+
+        <button
+            class="btn"
+            onclick="login()"
+        >
+
+            دخول إلى الاستبيان 🚀
+
+        </button>
+
+
+        <div
+            class="error"
+            id="error"
+        >
+
+            ❌ كود الطالب غير صحيح
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         SURVEY
+    ========================= -->
+
+    <form
+        class="survey"
+        id="contactForm"
+    >
+
+
+        <!-- بيانات الطالب -->
+
+        <div class="student-info">
+
+            👋 أهلاً بك
+            <strong id="studentName"></strong>
+
+            <br>
+
+            🆔 كود الطالب:
+            <strong id="studentId"></strong>
+
+        </div>
+
+
+        <!-- يتم إرسالهم إلى Formspree -->
+
+        <input
+            type="hidden"
+            name="اسم_الطالب"
+            id="hiddenStudentName"
+        >
+
+        <input
+            type="hidden"
+            name="كود_الطالب"
+            id="hiddenStudentId"
+        >
+
+
+
+        <!-- =========================
+             PROGRESS
+        ========================= -->
+
+        <div class="progress-info">
+
+            <span>
+                تقدم الاستبيان
+            </span>
+
+            <span id="progressText">
+                0%
+            </span>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="progressBar"
+            ></div>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 1
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                1️⃣ ما رأيك في تصميم منصة مس دعاء عون؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="رأيك_في_التصميم"
+                    value="ممتاز جدًا"
+                >
+
+                ⭐ ممتاز جدًا
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="رأيك_في_التصميم"
+                    value="جيد جدًا"
+                >
+
+                جيد جدًا
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="رأيك_في_التصميم"
+                    value="جيد"
+                >
+
+                جيد
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="رأيك_في_التصميم"
+                    value="يحتاج تطوير"
+                >
+
+                يحتاج إلى تطوير
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 2
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                2️⃣ هل تسجيل الدخول كان سهلًا؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سهولة_الدخول"
+                    value="سهل جدًا"
+                >
+
+                🚀 سهل جدًا
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سهولة_الدخول"
+                    value="سهل"
+                >
+
+                سهل
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سهولة_الدخول"
+                    value="صعب"
+                >
+
+                صعب قليلًا
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سهولة_الدخول"
+                    value="صعب جدًا"
+                >
+
+                صعب جدًا
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 3
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                3️⃣ ما أكثر شيء أعجبك في المنصة؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أكثر_شيء_أعجبك"
+                    value="التصميم"
+                >
+
+                🎨 التصميم
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أكثر_شيء_أعجبك"
+                    value="الامتحانات"
+                >
+
+                📝 الامتحانات
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أكثر_شيء_أعجبك"
+                    value="النتائج"
+                >
+
+                📊 النتائج
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أكثر_شيء_أعجبك"
+                    value="الشهادات"
+                >
+
+                🏆 الشهادات
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 4
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                4️⃣ هل أسئلة الامتحان كانت واضحة؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="وضوح_الأسئلة"
+                    value="واضحة جدًا"
+                >
+
+                واضحة جدًا
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="وضوح_الأسئلة"
+                    value="واضحة"
+                >
+
+                واضحة
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="وضوح_الأسئلة"
+                    value="بعضها غير واضح"
+                >
+
+                بعضها غير واضح
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="وضوح_الأسئلة"
+                    value="غير واضحة"
+                >
+
+                غير واضحة
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 5
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                5️⃣ هل واجهت مشكلة أثناء استخدام المنصة؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="مشاكل_المنصة"
+                    value="لا"
+                >
+
+                👍 لا
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="مشاكل_المنصة"
+                    value="مرة واحدة"
+                >
+
+                مرة واحدة
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="مشاكل_المنصة"
+                    value="عدة مرات"
+                >
+
+                عدة مرات
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 6
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                6️⃣ ما أصعب شيء واجهته؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أصعب_شيء"
+                    value="تسجيل الدخول"
+                >
+
+                🔐 تسجيل الدخول
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أصعب_شيء"
+                    value="الامتحان"
+                >
+
+                📝 الامتحان
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أصعب_شيء"
+                    value="التنقل"
+                >
+
+                🔄 التنقل بين الصفحات
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="أصعب_شيء"
+                    value="لا يوجد"
+                >
+
+                👍 لا يوجد
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 7
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                7️⃣ هل المنصة مناسبة للموبايل؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الموبايل"
+                    value="ممتاز"
+                >
+
+                📱 ممتاز
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الموبايل"
+                    value="جيد"
+                >
+
+                جيد
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الموبايل"
+                    value="متوسط"
+                >
+
+                متوسط
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الموبايل"
+                    value="ضعيف"
+                >
+
+                ضعيف
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 8
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                8️⃣ هل سرعة المنصة مناسبة؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سرعة_المنصة"
+                    value="سريعة جدًا"
+                >
+
+                ⚡ سريعة جدًا
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سرعة_المنصة"
+                    value="سريعة"
+                >
+
+                سريعة
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سرعة_المنصة"
+                    value="متوسطة"
+                >
+
+                متوسطة
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="سرعة_المنصة"
+                    value="بطيئة"
+                >
+
+                بطيئة
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 9
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                9️⃣ ما الميزة التي تريد إضافتها؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الميزة_المطلوبة"
+                    value="امتحانات أكثر"
+                >
+
+                📚 امتحانات أكثر
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الميزة_المطلوبة"
+                    value="فيديوهات شرح"
+                >
+
+                🎥 فيديوهات شرح
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الميزة_المطلوبة"
+                    value="ترتيب الطلاب"
+                >
+
+                🏆 ترتيب الطلاب
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="الميزة_المطلوبة"
+                    value="مراجعات"
+                >
+
+                📖 مراجعات واختبارات تدريبية
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUESTION 10
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                🔟 هل تنصح زملاءك باستخدام المنصة؟
+            </h3>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="تنصح_بالمنصة"
+                    value="بالتأكيد"
+                >
+
+                ❤️ بالتأكيد
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="تنصح_بالمنصة"
+                    value="نعم"
+                >
+
+                نعم
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="تنصح_بالمنصة"
+                    value="ربما"
+                >
+
+                ربما
+
+            </label>
+
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="تنصح_بالمنصة"
+                    value="لا"
+                >
+
+                لا
+
+            </label>
+
+        </div>
+
+
+
+        <!-- =========================
+             SUGGESTION
+        ========================= -->
+
+        <div class="question">
+
+            <h3>
+                💡 اكتب اقتراحك لتطوير المنصة
+            </h3>
+
+
+            <textarea
+                name="اقتراح_الطالب"
+                id="suggestion"
+                placeholder="اكتب اقتراحك هنا..."
+            ></textarea>
+
+        </div>
+
+
+
+        <!-- SUBMIT -->
+
+        <button
+            class="btn"
+            type="submit"
+        >
+
+            🚀 إرسال الاستبيان
+
+        </button>
+
+
+        <div id="msg"></div>
+
+    </form>
+
+
+
+    <!-- =========================
+         SUCCESS
+    ========================= -->
+
+    <div
+        class="success"
+        id="successPage"
+    >
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+
+        <h2>
+            تم إرسال رأيك بنجاح ❤️
+        </h2>
+
+
+        <p>
+
+            شكرًا لمساعدتك في تطوير
+            منصة مس دعاء عون.
+
+            <br>
+
+            رأيك مهم جدًا بالنسبة لنا.
+
+        </p>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   قاعدة بيانات الطلاب
+===================================================== */
+
+const studentsDatabase = {
+
+    '12365': {
+        name: 'BNHKG',
+        realName: ' رحمة محمود',
+        id: '12365'
+    },
+
+    '15896': {
+        name: 'GHJKL',
+        realName: ' مروة النشار',
+        id: '15896'
+    },
+
+    '45698': {
+        name: 'MMNBJ',
+        realName: ' مريم نبيل',
+        id: '45698'
+    },
+
+    '14789': {
+        name: 'DFGTY',
+        realName: 'سلمى اسلام ',
+        id: '14789'
+    },
+
+    '36987': {
+        name: 'LKIOP',
+        realName: ' رؤى ابراهيم',
+        id: '36987'
+    },
+
+    '55665': {
+        name: 'LLKKI',
+        realName: ' مريم هاشم',
+        id: '55665'
+    },
+
+    '11223': {
+        name: 'GGHHJ',
+        realName: 'ملك زين ',
+        id: '11223'
+    },
+
+    '65656': {
+        name: 'JJHHJ',
+        realName: ' ابراهيم غندور',
+        id: '65656'
+    },
+
+    '55548': {
+        name: 'HHYYU',
+        realName: ' يوسف وليد',
+        id: '55548'
+    },
+
+    '23569': {
+        name: 'KLJIO',
+        realName: ' حبيبة شريف',
+        id: '25252'
+    },
+
+    '88765': {
+        name: 'SYYHK',
+        realName: ' لمار الهابط',
+        id: '88765'
+    },
+     '23587': {
+        name: 'GHKLO',
+        realName: 'ياسين ابراهيم',
+        id: '23587'
+    },
+
+    '22586': {
+        name: 'DFYMQ',
+        realName: 'ادم رامي',
+        id: '22586'
+    },
+
+    '12458': {
+        name: 'GGTYS',
+        realName: 'حبيبة معمر',
+        id: '12458'
+    },
+
+    '52587': {
+        name: 'MNBVC',
+        realName: 'ناصر شنكار',
+        id: '52587'
+    },
+
+    '32147': {
+        name: 'DERTY',
+        realName: 'يوسف الكلاف',
+        id: '32147'
+    },
+
+    '21478': {
+        name: 'HYHUI',
+        realName: 'عبد الرحمن لطفي',
+        id: '21478'
+    },
+
+    '14789': {
+        name: 'HYHYJ',
+        realName: 'رودينا جميل',
+        id: '14789'
+    },
+
+    '21586': {
+        name: 'SDFRT',
+        realName: 'الين الرحماني',
+        id: '21586'
+    },
+
+    '15896': {
+        name: 'GKLMO',
+        realName: 'احمد بسيوني',
+        id: '15896'
+    },
+
+    '66652': {
+        name: 'JKUYT',
+        realName: 'ابراهيم عون',
+        id: '66652'
+    },
+
+    '36598': {
+        name: 'NHYUT',
+        realName: 'مريم سويلم',
+        id: '36598'
+    },
+
+    '36987': {
+        name: 'MKIUY',
+        realName: 'ندين نصر',
+        id: '36987'
+    },
+
+    '89742': {
+        name: 'VKILO',
+        realName: 'شهد عمرو',
+        id: '89742'
+    },
+
+    '78963': {
+        name: 'POIUY',
+        realName: 'هنا رخا',
+        id: '78963'
+    },
+
+    '20126': {
+        name: 'BBBVG',
+        realName: 'شهد البحراوي',
+        id: '20126'
+    }
+
+};
+
+
+
+/* =====================================================
+   الطالب الحالي
+===================================================== */
+
+let currentStudent = null;
+
+
+
+/* =====================================================
+   تسجيل الدخول
+===================================================== */
+
+function login(){
+
+    const code =
+        document
+        .getElementById("studentCode")
+        .value
+        .trim();
+
+
+    const error =
+        document.getElementById("error");
+
+
+    const student =
+        studentsDatabase[code];
+
+
+    if(student){
+
+        currentStudent = student;
+
+
+        /* إخفاء صفحة الدخول */
+
+        document
+        .getElementById("loginPage")
+        .style.display = "none";
+
+
+        /* إظهار الاستبيان */
+
+        document
+        .getElementById("contactForm")
+        .style.display = "block";
+
+
+        /* عرض بيانات الطالب */
+
+        document
+        .getElementById("studentName")
+        .textContent =
+            student.realName;
+
+
+        document
+        .getElementById("studentId")
+        .textContent =
+            student.id;
+
+
+        /* تجهيز البيانات للإرسال */
+
+        document
+        .getElementById("hiddenStudentName")
+        .value =
+            student.realName;
+
+
+        document
+        .getElementById("hiddenStudentId")
+        .value =
+            student.id;
+
+
+        updateProgress();
+
+
+    }else{
+
+        error.style.display = "block";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   الأسئلة
+===================================================== */
+
+const questionNames = [
+
+    "رأيك_في_التصميم",
+
+    "سهولة_الدخول",
+
+    "أكثر_شيء_أعجبك",
+
+    "وضوح_الأسئلة",
+
+    "مشاكل_المنصة",
+
+    "أصعب_شيء",
+
+    "الموبايل",
+
+    "سرعة_المنصة",
+
+    "الميزة_المطلوبة",
+
+    "تنصح_بالمنصة"
+
+];
+
+
+
+/* =====================================================
+   Progress Bar
+===================================================== */
+
+function updateProgress(){
+
+    let answered = 0;
+
+
+    questionNames.forEach(
+        function(name){
+
+            const answer =
+                document.querySelector(
+                    `input[name="${name}"]:checked`
+                );
+
+
+            if(answer){
+
+                answered++;
+
+            }
+
+        }
+    );
+
+
+    const percent =
+        Math.round(
+            (answered /
+            questionNames.length) * 100
+        );
+
+
+    document
+    .getElementById("progressBar")
+    .style.width =
+        percent + "%";
+
+
+    document
+    .getElementById("progressText")
+    .textContent =
+        percent + "%";
+
+}
+
+
+
+/* =====================================================
+   تحديث التقدم
+===================================================== */
+
+document.addEventListener(
+    "change",
+    function(e){
+
+        if(e.target.type === "radio"){
+
+            updateProgress();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   Formspree
+===================================================== */
+
+const form =
+    document.getElementById("contactForm");
+
+
+
+form.addEventListener(
+    "submit",
+    async function(e){
+
+        e.preventDefault();
+
+
+        /* التأكد من تسجيل الدخول */
+
+        if(!currentStudent){
+
+            return;
+
+        }
+
+
+        /* التأكد من الإجابة على الأسئلة */
+
+        for(
+            let i = 0;
+            i < questionNames.length;
+            i++
+        ){
+
+            const answer =
+                document.querySelector(
+                    `input[name="${questionNames[i]}"]:checked`
+                );
+
+
+            if(!answer){
+
+                document
+                .getElementById("msg")
+                .innerHTML =
+                    "⚠️ من فضلك أجب عن جميع الأسئلة.";
+
+                return;
+
+            }
+
+        }
+
+
+        /* التأكد من الاقتراح */
+
+        const suggestion =
+            document
+            .getElementById("suggestion")
+            .value
+            .trim();
+
+
+        if(!suggestion){
+
+            document
+            .getElementById("msg")
+            .innerHTML =
+                "💡 من فضلك اكتب اقتراحك لتطوير المنصة.";
+
+            return;
+
+        }
+
+
+
+        /* FormData */
+
+        const data =
+            new FormData(form);
+
+
+
+        try{
+
+            const response =
+                await fetch(
+
+                    "https://formspree.io/f/xvzjpdbe",
+
+                    {
+
+                        method:"POST",
+
+                        body:data,
+
+                        headers:{
+
+                            "Accept":
+                            "application/json"
+
+                        }
+
+                    }
+
+                );
+
+
+
+            /* نجاح */
+
+            if(response.ok){
+
+                form.style.display =
+                    "none";
+
+
+                document
+                .getElementById("successPage")
+                .style.display =
+                    "block";
+
+
+                form.reset();
+
+
+            }else{
+
+                document
+                .getElementById("msg")
+                .innerHTML =
+                    "❌ حدث خطأ أثناء الإرسال، حاول مرة أخرى.";
+
+            }
+
+
+        }catch(error){
+
+            document
+            .getElementById("msg")
+            .innerHTML =
+                "❌ لا يوجد اتصال بالإنترنت.";
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
+```
